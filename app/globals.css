@@ -24,22 +24,3 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
-
-@media (max-width: 63.999rem) {
-  html {
-    scroll-padding-top: 7rem;
-  }
-
-  main {
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-  }
-
-  .contact-shortcuts {
-    bottom: calc(0.5rem + env(safe-area-inset-bottom));
-  }
-
-  body:has(.contact-shortcuts) footer {
-    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
-  }
-}

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useState } from "react";
 
 export default function portfolio() {
@@ -66,13 +65,13 @@ export default function portfolio() {
   return (
     <main className="bg-white text-black">
 
-      <section className="px-4 py-9 sm:px-6 lg:py-32 bg-gray-50">
+      <section className="px-6 py-32 bg-gray-50">
         <div className="mx-auto max-w-7xl">
           <p className="mb-4 text-sm font-bold text-gray-400">
             PORTFOLIO
           </p>
 
-          <h1 className="text-3xl sm:text-5xl font-bold md:text-6xl mb-6">
+          <h1 className="text-5xl font-bold md:text-6xl mb-6">
             제작 및 시공 사례
           </h1>
 
@@ -85,7 +84,7 @@ export default function portfolio() {
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-7xl">
 
-          <div className="grid grid-cols-2 gap-2 sm:gap-6 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 
             {images.map((src, index) => (
               <div
@@ -94,12 +93,12 @@ export default function portfolio() {
                   index < 2 ? "md:col-span-2 lg:col-span-2" : ""
                 }`}
               >
-                <a href={src} aria-label={`설치 사례 ${index + 1} 원본 보기`}><Image alt={`케이라이트 설치 사례 ${index + 1}`} width={960} height={720} sizes={index < 2 ? "(max-width: 767px) 50vw, (max-width: 1023px) 100vw, 66vw" : "(max-width: 1023px) 50vw, 33vw"}
+                <img
                   src={src}
                   className={`w-full object-cover transition duration-500 group-hover:scale-105 ${
-                    index < 2 ? "aspect-square h-auto md:h-[500px]" : "aspect-square h-auto md:h-[320px]"
+                    index < 2 ? "h-[500px]" : "h-[320px]"
                   }`}
-                /></a>
+                />
               </div>
             ))}
 
@@ -119,10 +118,10 @@ export default function portfolio() {
         </div>
       </section>
 
-      <section className="px-4 pb-12 sm:px-6 md:pb-28">
+      <section className="px-6 pb-28">
         <div className="mx-auto max-w-7xl text-center">
 
-          <h2 className="text-2xl sm:text-4xl font-bold mb-6">
+          <h2 className="text-4xl font-bold mb-6">
             비슷한 프로젝트를 준비 중이신가요?
           </h2>
 

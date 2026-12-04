@@ -124,14 +124,14 @@ export default function contactpage() {
   const selectedinquiry = inquiries.find((item) => item.id === selectedid);
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-white via-blue-50 to-white px-4 py-9 sm:px-6 lg:py-32 text-black">
+    <main className="min-h-screen bg-gradient-to-b from-white via-blue-50 to-white px-6 py-32 text-black">
       <section className="mx-auto max-w-7xl">
-        <div className="mb-8 text-center md:mb-16">
+        <div className="mb-16 text-center">
           <p className="mb-4 text-sm font-bold text-blue-500">
             K-LIGHT CONTACT
           </p>
 
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight md:text-6xl">
+          <h1 className="text-5xl font-black tracking-tight md:text-6xl">
             제작 문의
           </h1>
 
@@ -139,9 +139,9 @@ export default function contactpage() {
             원하시는 이미지, 설치 장소, 사용 목적을 남겨주시면 확인 후 연락드리겠습니다.
           </p>
 
-          <a href="tel:01057105493" className="mt-6 inline-block rounded-full border border-blue-100 bg-white px-6 py-3 font-bold text-blue-600 shadow-sm">
+          <p className="mt-6 inline-block rounded-full border border-blue-100 bg-white px-6 py-3 font-bold text-blue-600 shadow-sm">
             전화상담: 010-5710-5493
-          </a>
+          </p>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
@@ -211,7 +211,7 @@ export default function contactpage() {
                         />
 
                         <input
-                          name="phone" type="tel" autoComplete="tel"
+                          name="phone"
                           required
                           defaultValue={selectedinquiry.phone}
                           className="w-full rounded-2xl border border-gray-200 bg-white p-4 outline-none focus:border-blue-500"
@@ -316,7 +316,7 @@ export default function contactpage() {
             )}
           </div>
 
-          <div className="order-first lg:order-none rounded-[36px] bg-white p-6 text-black shadow-xl md:p-8">
+          <div className="rounded-[36px] bg-white p-6 text-black shadow-xl md:p-8">
             <div className="mb-8">
               <p className="text-sm font-bold text-blue-500">REQUEST</p>
               <h2 className="mt-2 text-3xl font-black">문의 작성</h2>
@@ -334,7 +334,7 @@ export default function contactpage() {
               />
 
               <input
-                name="phone" type="tel" autoComplete="tel"
+                name="phone"
                 required
                 placeholder="연락처"
                 className="w-full rounded-2xl border border-gray-200 bg-gray-50 p-4 outline-none focus:border-blue-500 focus:bg-white"
@@ -355,7 +355,7 @@ export default function contactpage() {
               />
 
               <input
-                name="password" inputMode="numeric" type="password"
+                name="password"
                 required
                 maxLength={4}
                 pattern="[0-9]{4}"
