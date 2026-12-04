@@ -35,6 +35,7 @@ export default function footer() {
             >
               위치 보기
             </a>
+            <p><a href="mailto:k-lights@daum.net" className="text-white underline underline-offset-4">k-lights@daum.net</a></p>
           </div>
 
         </div>
