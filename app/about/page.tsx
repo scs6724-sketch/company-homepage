@@ -18,13 +18,13 @@ export default function about() {
 
   return (
     <main className="bg-white text-black">
-      <section className="px-6 py-32">
+      <section className="px-4 py-9 sm:px-6 lg:py-32">
         <div className="mx-auto max-w-7xl">
           <p className="mb-4 text-sm font-bold text-blue-500">
             ABOUT K-LIGHT
           </p>
 
-          <h1 className="max-w-4xl text-5xl font-black leading-tight md:text-6xl">
+          <h1 className="max-w-4xl text-3xl sm:text-5xl font-black leading-tight md:text-6xl">
             결과로 증명하는
             <br />
             이미지글래스 제작 전문기업
@@ -36,19 +36,19 @@ export default function about() {
 
           <div className="mt-12 grid max-w-5xl gap-4 md:grid-cols-3">
             <div className="rounded-3xl border border-blue-100 bg-blue-50 p-6">
-              <p className="text-4xl font-black text-blue-600">100,000+</p>
+              <p className="text-2xl sm:text-4xl font-black text-blue-600">100,000+</p>
               <p className="mt-2 font-bold text-gray-900">누적 제작 건수</p>
               <p className="mt-2 text-sm text-gray-500">정밀 제작 경험</p>
             </div>
 
             <div className="rounded-3xl border border-cyan-100 bg-cyan-50 p-6">
-              <p className="text-4xl font-black text-cyan-600">100+</p>
+              <p className="text-2xl sm:text-4xl font-black text-cyan-600">100+</p>
               <p className="mt-2 font-bold text-gray-900">전국 협력 파트너사</p>
               <p className="mt-2 text-sm text-gray-500">현장 대응 네트워크</p>
             </div>
 
             <div className="rounded-3xl border border-indigo-100 bg-indigo-50 p-6">
-              <p className="text-4xl font-black text-indigo-600">7년+</p>
+              <p className="text-2xl sm:text-4xl font-black text-indigo-600">7년+</p>
               <p className="mt-2 font-bold text-gray-900">전문 제작 경력</p>
               <p className="mt-2 text-sm text-gray-500">전문가 중심 제작</p>
             </div>
@@ -56,13 +56,13 @@ export default function about() {
         </div>
       </section>
 
-      <section className="px-6 pb-28">
+      <section className="px-4 pb-12 sm:px-6 md:pb-28">
         <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center">
           <div className="overflow-hidden rounded-[32px]">
             <img
               src="/images/5.jpg"
               alt="케이라이트 회사 소개 이미지"
-              className="h-[460px] w-full object-cover"
+              className="aspect-video h-auto md:h-[460px] w-full object-cover"
             />
           </div>
 
@@ -71,7 +71,7 @@ export default function about() {
               EXPERIENCE
             </p>
 
-            <h2 className="text-4xl font-bold leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-bold leading-tight">
               제작부터 현장 적용까지
               <br />
               결과를 고려합니다
@@ -99,13 +99,13 @@ export default function about() {
         </div>
       </section>
 
-      <section className="bg-gray-50 px-6 py-28">
+      <section className="bg-gray-50 px-4 py-12 sm:px-6 md:py-28">
         <div className="mx-auto max-w-7xl text-center">
           <p className="mb-4 text-sm font-bold text-gray-400">
             K-LIGHT STRENGTH
           </p>
 
-          <h2 className="mb-12 text-4xl font-bold md:text-5xl">
+          <h2 className="mb-12 text-2xl sm:text-4xl font-bold md:text-5xl">
             많은 현장에서 선택받는 이유
           </h2>
 
@@ -113,7 +113,7 @@ export default function about() {
             {strengths.map(([title, desc, color, number]) => (
               <div
                 key={title}
-                className="rounded-3xl bg-white p-8 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                className="rounded-3xl bg-white p-5 sm:p-8 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
                 <div
                   className={`mb-8 flex h-14 w-14 items-center justify-center rounded-2xl text-lg font-black ${color}`}
@@ -129,14 +129,14 @@ export default function about() {
         </div>
       </section>
 
-      <section className="px-6 py-28">
+      <section className="px-4 py-12 sm:px-6 md:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-center">
           <div>
             <p className="mb-4 text-sm font-bold text-gray-400">
               PARTNERSHIP
             </p>
 
-            <h2 className="text-4xl font-bold leading-tight md:text-5xl">
+            <h2 className="text-2xl sm:text-4xl font-bold leading-tight md:text-5xl">
               다양한 업종과 함께한
               <br />
               제작 경험
@@ -167,18 +167,18 @@ export default function about() {
         </div>
       </section>
 
-      <section className="bg-gray-50 px-6 py-28">
+      <section className="bg-gray-50 px-4 py-12 sm:px-6 md:py-28">
         <div className="mx-auto max-w-7xl text-center">
           <p className="mb-4 text-sm font-bold text-gray-400">
             QUALITY STANDARD
           </p>
 
-          <h2 className="mb-12 text-4xl font-bold md:text-5xl">
+          <h2 className="mb-12 text-2xl sm:text-4xl font-bold md:text-5xl">
             제작 품질 기준
           </h2>
 
           <div className="grid gap-6 md:grid-cols-3">
-            <div className="rounded-3xl border border-blue-100 bg-white p-8 text-left shadow-sm">
+            <div className="rounded-3xl border border-blue-100 bg-white p-5 sm:p-8 text-left shadow-sm">
               <div className="mb-6 h-2 w-16 rounded-full bg-blue-500"></div>
               <h3 className="mb-3 text-xl font-bold">선명도 기준</h3>
               <p className="leading-7 text-gray-500">
@@ -186,7 +186,7 @@ export default function about() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-indigo-100 bg-white p-8 text-left shadow-sm">
+            <div className="rounded-3xl border border-indigo-100 bg-white p-5 sm:p-8 text-left shadow-sm">
               <div className="mb-6 h-2 w-16 rounded-full bg-indigo-500"></div>
               <h3 className="mb-3 text-xl font-bold">내구성</h3>
               <p className="leading-7 text-gray-500">
@@ -194,7 +194,7 @@ export default function about() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-cyan-100 bg-white p-8 text-left shadow-sm">
+            <div className="rounded-3xl border border-cyan-100 bg-white p-5 sm:p-8 text-left shadow-sm">
               <div className="mb-6 h-2 w-16 rounded-full bg-cyan-500"></div>
               <h3 className="mb-3 text-xl font-bold">현장 적용성</h3>
               <p className="leading-7 text-gray-500">
@@ -205,29 +205,29 @@ export default function about() {
         </div>
       </section>
 
-      <section className="px-6 py-28">
+      <section className="px-4 py-12 sm:px-6 md:py-28">
         <div className="mx-auto max-w-7xl text-center">
           <p className="mb-4 text-sm font-bold text-gray-400">WHY K-LIGHT</p>
 
-          <h2 className="mb-12 text-4xl font-bold md:text-5xl">
+          <h2 className="mb-12 text-2xl sm:text-4xl font-bold md:text-5xl">
             케이라이트를 선택하는 이유
           </h2>
 
           <div className="grid gap-6 md:grid-cols-3">
             <div className="rounded-3xl bg-gradient-to-br from-blue-50 to-white p-8">
-              <p className="mb-4 text-4xl font-black text-blue-600">01</p>
+              <p className="mb-4 text-2xl sm:text-4xl font-black text-blue-600">01</p>
               <p className="font-bold">풍부한 제작 경험</p>
               <p className="mt-2 text-gray-500">다양한 현장 대응 경험</p>
             </div>
 
             <div className="rounded-3xl bg-gradient-to-br from-indigo-50 to-white p-8">
-              <p className="mb-4 text-4xl font-black text-indigo-600">02</p>
+              <p className="mb-4 text-2xl sm:text-4xl font-black text-indigo-600">02</p>
               <p className="font-bold">맞춤 제작</p>
               <p className="mt-2 text-gray-500">목적에 맞는 결과물 제작</p>
             </div>
 
             <div className="rounded-3xl bg-gradient-to-br from-cyan-50 to-white p-8">
-              <p className="mb-4 text-4xl font-black text-cyan-600">03</p>
+              <p className="mb-4 text-2xl sm:text-4xl font-black text-cyan-600">03</p>
               <p className="font-bold">친절하고 빠른 상담</p>
               <p className="mt-2 text-gray-500">신속한 응대</p>
             </div>
@@ -235,40 +235,40 @@ export default function about() {
         </div>
       </section>
 
-      <section className="px-6 py-28">
-        <div className="mx-auto max-w-7xl rounded-[40px] bg-gradient-to-br from-blue-50 via-blue-100 to-white p-10 text-center md:p-16">
+      <section className="px-4 py-12 sm:px-6 md:py-28">
+        <div className="mx-auto max-w-7xl rounded-[40px] bg-gradient-to-br from-blue-50 via-blue-100 to-white p-5 sm:p-10 text-center md:p-16">
           <p className="mb-4 text-sm font-bold text-blue-400">
             K-LIGHT IN NUMBERS
           </p>
 
-          <h2 className="mb-12 text-4xl font-bold text-gray-900 md:text-5xl">
+          <h2 className="mb-12 text-2xl sm:text-4xl font-bold text-gray-900 md:text-5xl">
             DATA & PERFORMANCE
           </h2>
 
           <div className="grid gap-8 md:grid-cols-3">
-            <div className="rounded-3xl bg-white p-8 shadow-md">
-              <p className="mb-3 text-5xl font-black text-blue-600">100,000+</p>
+            <div className="rounded-3xl bg-white p-5 sm:p-8 shadow-md">
+              <p className="mb-3 text-3xl sm:text-5xl font-black text-blue-600">100,000+</p>
               <p className="font-medium text-gray-500">누적 제작 건수</p>
             </div>
 
-            <div className="rounded-3xl bg-white p-8 shadow-md">
-              <p className="mb-3 text-5xl font-black text-blue-600">100+</p>
+            <div className="rounded-3xl bg-white p-5 sm:p-8 shadow-md">
+              <p className="mb-3 text-3xl sm:text-5xl font-black text-blue-600">100+</p>
               <p className="font-medium text-gray-500">협력 파트너사</p>
             </div>
 
-            <div className="rounded-3xl bg-white p-8 shadow-md">
-              <p className="mb-3 text-5xl font-black text-blue-600">전국</p>
+            <div className="rounded-3xl bg-white p-5 sm:p-8 shadow-md">
+              <p className="mb-3 text-3xl sm:text-5xl font-black text-blue-600">전국</p>
               <p className="font-medium text-gray-500">현장 대응</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="px-6 py-28">
-        <div className="mx-auto max-w-7xl rounded-[40px] bg-black p-10 text-white md:p-16">
+      <section className="px-4 py-12 sm:px-6 md:py-28">
+        <div className="mx-auto max-w-7xl rounded-[40px] bg-black p-5 sm:p-10 text-white md:p-16">
           <div className="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-center">
             <div>
-              <h2 className="text-4xl font-bold md:text-5xl whitespace-nowrap">
+              <h2 className="text-2xl sm:text-4xl font-bold md:text-5xl lg:whitespace-nowrap">
   프로젝트 상담이 필요하신가요?
 </h2>
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 type slide = {
   type: "image" | "video";
@@ -107,27 +108,32 @@ export default function products() {
 
   return (
     <main className="bg-white text-black">
-      <section className="px-6 py-32">
+      <section className="px-4 py-9 sm:px-6 lg:py-32">
         <div className="mx-auto max-w-7xl">
           <p className="mb-4 text-sm font-bold text-blue-500">PRODUCTS</p>
 
-          <h1 className="text-5xl font-black leading-tight md:text-6xl">
+          <h1 className="text-3xl sm:text-5xl font-black leading-tight md:text-6xl">
             제품소개
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-500">
             케이라이트는 현장 목적과 설치 환경에 맞춰 고보라이트, 무빙젝터, DMX 제어 시스템, 투광등을 제안합니다.
           </p>
+          <nav aria-label="제품 바로가기" className="mt-5 flex flex-wrap gap-2 lg:hidden">
+            {products.map((item, index) => (
+              <a key={item.title} href={`#product-${index + 1}`} className="inline-flex min-h-11 items-center rounded-full border border-gray-300 px-4 text-sm font-semibold">{item.title}</a>
+            ))}
+          </nav>
         </div>
       </section>
 
-      <section className="px-6 pb-28">
+      <section className="px-4 pb-12 sm:px-6 md:pb-28">
         <div className="mx-auto max-w-7xl space-y-12">
           {products.map((item, index) => {
             const currentslide = item.slides[slideindex[index]];
 
             return (
-              <article
+              <article id={`product-${index + 1}`}
                 key={item.title}
                 className="overflow-hidden rounded-[36px] border border-gray-100 bg-white shadow-xl"
               >
@@ -136,7 +142,7 @@ export default function products() {
                     index % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
                   }`}
                 >
-                  <div className="flex items-center justify-center bg-gray-100 p-6">
+                  <div className="flex items-center justify-center bg-gray-100 p-3 sm:p-6">
                     <div className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-md">
                       {currentslide.type === "video" ? (
                         <video
@@ -153,7 +159,7 @@ export default function products() {
                           }`}
                         />
                       ) : (
-                        <img
+                        <Image width={640} height={640} sizes="(max-width: 480px) 90vw, 448px"
                           src={currentslide.src}
                           alt={item.title}
                           className="aspect-square w-full object-cover transition duration-500"
@@ -161,15 +167,17 @@ export default function products() {
                       )}
 
                       <button
+                        aria-label={item.title + " 이전 사진"}
                         onClick={() => prev(index, item.slides.length)}
-                        className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl font-bold shadow"
+                        className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl font-bold shadow"
                       >
                         ‹
                       </button>
 
                       <button
+                        aria-label={item.title + " 다음 사진"}
                         onClick={() => next(index, item.slides.length)}
-                        className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl font-bold shadow"
+                        className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl font-bold shadow"
                       >
                         ›
                       </button>
@@ -189,7 +197,7 @@ export default function products() {
                     </div>
                   </div>
 
-                  <div className="p-8 md:p-12">
+                  <div className="p-5 sm:p-8 md:p-12">
                     <div className="mb-6 flex items-center gap-3">
                       <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-bold text-blue-600">
                         0{index + 1}
@@ -199,7 +207,7 @@ export default function products() {
                       </span>
                     </div>
 
-                    <h2 className="text-4xl font-black">{item.title}</h2>
+                    <h2 className="text-2xl sm:text-4xl font-black">{item.title}</h2>
 
                     <p className="mt-5 text-xl leading-8 text-gray-700">
                       {item.desc}

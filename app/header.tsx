@@ -1,67 +1,42 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
 
-export default function header() {
-  const [open, setopen] = useState(false);
+const pages = [
+  { href: "/", label: "홈" },
+  { href: "/about", label: "기업소개" },
+  { href: "/products", label: "제품소개" },
+  { href: "/glass", label: "이미지글래스" },
+  { href: "/portfolio", label: "포트폴리오" },
+];
+
+export default function Header() {
+  const pathname = usePathname();
 
   return (
-    <header className="fixed left-0 top-0 z-50 w-full border-b bg-white/90 text-black backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <Link href="/" className="flex items-center gap-3">
-          <img src="/logo.png" className="h-8 w-auto" />
-          <span className="text-2xl font-bold">케이라이트</span>
+    <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/95 text-black backdrop-blur lg:fixed lg:left-0 lg:w-full">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-4 pt-2 lg:flex-nowrap lg:px-6 lg:py-5">
+        <Link href="/" aria-label="케이라이트 홈" className="flex min-h-11 items-center gap-2 lg:gap-3">
+          <img src="/logo.png" alt="" width="122" height="32" className="h-5 w-auto lg:h-8" />
+          <span className="text-base font-bold lg:text-2xl">케이라이트</span>
         </Link>
-
-        <button
-          className="lg:hidden text-2xl"
-          onClick={() => setopen(!open)}
-        >
-          ☰
-        </button>
-
-        <nav className="hidden items-center gap-8 text-base font-semibold lg:flex">
-          <Link href="/">홈</Link>
-          <Link href="/about">기업소개</Link>
-          <Link href="/products">제품소개</Link>
-          <Link href="/glass">이미지글래스</Link>
-          <Link href="/portfolio">포트폴리오</Link>
-          <Link
-            href="/contact"
-            className="rounded-xl bg-black px-5 py-2 text-white"
-          >
-            견적문의
-          </Link>
+        <nav aria-label="주 메뉴" className="order-last flex w-full justify-between gap-1 lg:order-none lg:ml-auto lg:mr-8 lg:w-auto lg:items-center lg:gap-8">
+          {pages.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              className={`flex min-h-11 items-center justify-center whitespace-nowrap border-b-2 px-1 text-sm font-semibold lg:min-h-0 lg:border-0 lg:px-0 lg:text-base ${href === "/" ? "hidden lg:flex" : ""} ${pathname === href ? "border-blue-700 text-blue-800 lg:text-black" : "border-transparent"}`}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
+        <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} className="flex min-h-11 items-center rounded-xl bg-black px-4 text-sm font-bold text-white lg:min-h-0 lg:px-5 lg:py-2 lg:text-base">
+          견적문의
+        </Link>
       </div>
-
-      {open && (
-        <div className="flex flex-col items-center gap-4 border-t bg-white pb-6 lg:hidden">
-          <Link href="/" onClick={() => setopen(false)}>
-            홈
-          </Link>
-          <Link href="/about" onClick={() => setopen(false)}>
-            기업소개
-          </Link>
-          <Link href="/products" onClick={() => setopen(false)}>
-            제품소개
-          </Link>
-          <Link href="/glass" onClick={() => setopen(false)}>
-            이미지글래스
-          </Link>
-          <Link href="/portfolio" onClick={() => setopen(false)}>
-            포트폴리오
-          </Link>
-          <Link
-            href="/contact"
-            onClick={() => setopen(false)}
-            className="rounded-xl bg-black px-4 py-2 text-white"
-          >
-            견적문의
-          </Link>
-        </div>
-      )}
     </header>
   );
 }

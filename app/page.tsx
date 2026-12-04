@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export default function home() {
@@ -25,9 +26,9 @@ export default function home() {
 
   return (
     <main className="bg-neutral-950 text-white">
-      <section className="relative h-screen w-full overflow-hidden">
+      <section className="relative min-h-[65svh] lg:h-screen w-full overflow-hidden">
         {images.map((image, i) => (
-          <img
+          <Image fill sizes="100vw" fetchPriority={i === 0 ? "high" : "low"}
             key={image}
             src={image}
             alt="케이라이트 제작 이미지"
@@ -39,12 +40,12 @@ export default function home() {
 
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-neutral-950"></div>
 
-        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-6">
+        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-4 py-10 sm:px-6 lg:py-0">
           <p className="mb-5 w-fit rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm text-zinc-200 backdrop-blur">
             고보라이트 · 이미지글래스 · 무빙젝터 · DMX · 투광등
           </p>
 
-          <h1 className="max-w-4xl text-5xl font-black leading-tight tracking-tight md:text-7xl">
+          <h1 className="max-w-4xl text-3xl sm:text-5xl font-black leading-tight tracking-tight md:text-7xl">
             빛으로 공간의 인상을
             <br />
             설계합니다
@@ -58,10 +59,10 @@ export default function home() {
             고보라이트 제작, 고보조명 설치, 바닥광고 조명, 고보조명 렌즈 제작까지 현장 목적에 맞게 안내드립니다.
           </p>
 
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-6 grid grid-cols-2 gap-2 lg:mt-10 lg:flex">
             <Link
               href="/contact"
-              className="rounded-full bg-white px-8 py-4 text-center font-bold text-black transition hover:bg-zinc-200"
+              className="rounded-full bg-white px-2 py-3 text-center sm:px-8 sm:py-4 font-bold text-black transition hover:bg-zinc-200"
             >
               제작 문의하기
             </Link>
@@ -69,7 +70,7 @@ export default function home() {
             <a
               href="https://kko.to/UfFg41qVMo"
               target="_blank"
-              className="rounded-full border border-white/30 px-8 py-4 text-center font-bold text-white transition hover:bg-white/10"
+              className="rounded-full border border-white/30 px-2 py-3 text-center sm:px-8 sm:py-4 font-bold text-white transition hover:bg-white/10"
             >
               오시는 길
             </a>
@@ -77,7 +78,7 @@ export default function home() {
         </div>
       </section>
 
-      <section className="bg-gray-50 px-6 py-20 text-black">
+      <section className="bg-gray-50 px-4 py-12 sm:px-6 md:py-20 text-black">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
@@ -85,7 +86,7 @@ export default function home() {
                 K-LIGHT PORTFOLIO
               </p>
 
-              <h2 className="text-4xl font-black md:text-5xl">
+              <h2 className="text-2xl sm:text-4xl font-black md:text-5xl">
                 실제 제작 이미지
               </h2>
             </div>
@@ -95,19 +96,19 @@ export default function home() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
             {images.map((image, i) => (
               <div
                 key={image}
                 className={`overflow-hidden rounded-[28px] bg-white ${
-                  i === 0 ? "md:col-span-2" : ""
+                  i === 0 ? "col-span-2" : ""
                 }`}
               >
-                <img
+                <Image width={800} height={600} sizes={i === 0 ? "(max-width: 767px) 100vw, 66vw" : "(max-width: 767px) 50vw, 33vw"}
                   src={image}
                   alt="케이라이트 제작 사례"
                   className={`w-full object-cover transition duration-700 hover:scale-105 ${
-                    i === 0 ? "h-[420px]" : "h-[320px]"
+                    i === 0 ? "aspect-video h-auto md:h-[420px]" : "aspect-square h-auto md:h-[320px]"
                   }`}
                 />
               </div>
@@ -125,9 +126,9 @@ export default function home() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-28 text-black">
+      <section className="bg-white px-4 py-12 sm:px-6 md:py-28 text-black">
         <div className="mx-auto max-w-6xl">
-          <div className="grid gap-20 text-center md:grid-cols-3">
+          <div className="grid gap-8 md:gap-20 text-center md:grid-cols-3">
             <div>
               <p className="text-base font-semibold text-gray-400">01</p>
               <h3 className="mt-6 text-3xl font-bold">제작 기준</h3>

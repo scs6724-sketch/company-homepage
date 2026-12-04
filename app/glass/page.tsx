@@ -15,13 +15,13 @@ export default function glass() {
 
   return (
     <main className="bg-white text-black">
-      <section className="px-6 py-32">
+      <section className="px-4 py-9 sm:px-6 lg:py-32">
         <div className="mx-auto max-w-7xl">
           <p className="mb-4 text-sm font-bold text-gray-400">
             IMAGE GLASS
           </p>
 
-          <h1 className="text-5xl font-bold leading-tight md:text-6xl">
+          <h1 className="text-3xl sm:text-5xl font-bold leading-tight md:text-6xl">
             선명한 투사를 위한
             <br />
             이미지글래스 제작
@@ -52,17 +52,17 @@ export default function glass() {
         </div>
       </section>
 
-      <section className="px-6 pb-28">
+      <section className="px-4 pb-12 sm:px-6 md:pb-28">
         <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center">
           <div className="overflow-hidden rounded-[32px]">
             <img
               src="/images/gobolaser.jpg"
-              className="h-[520px] w-full max-w-[1000px] ml-auto mr-[-50px] object-contain bg-white"
+              className="aspect-[4/3] h-auto md:h-[520px] w-full max-w-[1000px] ml-auto md:mr-[-50px] object-contain bg-white"
             />
           </div>
 
           <div>
-            <h2 className="mb-6 text-4xl font-bold">
+            <h2 className="mb-6 text-2xl sm:text-4xl font-bold">
               커스텀 이미지글래스
             </h2>
 
@@ -105,16 +105,16 @@ export default function glass() {
 
       <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2">
-          <div className="rounded-[40px] bg-gradient-to-br from-blue-50 via-white to-blue-100 p-10 text-center shadow-md">
+          <div className="rounded-[40px] bg-gradient-to-br from-blue-50 via-white to-blue-100 p-5 sm:p-10 text-center shadow-md">
             <p className="mb-4 text-sm font-bold text-blue-400">
               K-LIGHT PERFORMANCE
             </p>
 
-            <h2 className="mb-6 text-4xl font-black text-gray-900 md:text-5xl">
+            <h2 className="mb-6 text-2xl sm:text-4xl font-black text-gray-900 md:text-5xl">
               누적 제작 건수
             </h2>
 
-            <p className="text-6xl font-black tracking-tight text-blue-600 md:text-7xl">
+            <p className="text-4xl sm:text-6xl font-black tracking-tight text-blue-600 md:text-7xl">
               100,000+
             </p>
 
@@ -123,16 +123,16 @@ export default function glass() {
             </p>
           </div>
 
-          <div className="rounded-[40px] bg-gradient-to-br from-cyan-50 via-white to-indigo-100 p-10 text-center shadow-md">
+          <div className="rounded-[40px] bg-gradient-to-br from-cyan-50 via-white to-indigo-100 p-5 sm:p-10 text-center shadow-md">
             <p className="mb-4 text-sm font-bold text-cyan-500">
               PARTNERSHIP NETWORK
             </p>
 
-            <h2 className="mb-6 text-4xl font-black text-gray-900 md:text-5xl">
+            <h2 className="mb-6 text-2xl sm:text-4xl font-black text-gray-900 md:text-5xl">
               전국 협력 파트너사
             </h2>
 
-            <p className="text-6xl font-black tracking-tight text-cyan-600 md:text-7xl">
+            <p className="text-4xl sm:text-6xl font-black tracking-tight text-cyan-600 md:text-7xl">
               100+
             </p>
 
@@ -159,13 +159,13 @@ export default function glass() {
         </p>
       </div>
 
-      <section className="bg-gray-50 px-6 py-28">
+      <section className="bg-gray-50 px-4 py-12 sm:px-6 md:py-28">
         <div className="mx-auto max-w-7xl text-center">
           <p className="mb-4 text-sm font-bold text-gray-400">
             PROCESS
           </p>
 
-          <h2 className="mb-16 text-4xl font-bold md:text-5xl">
+          <h2 className="mb-16 text-2xl sm:text-4xl font-bold md:text-5xl">
             제작 절차
           </h2>
 
@@ -197,7 +197,7 @@ export default function glass() {
         </div>
       </section>
 
-      <div className="mt-20 mb-24 text-center">
+      <div className="mx-4 my-12 md:my-24 text-center">
         <h3 className="text-3xl font-bold text-gray-900">
           디자인 파일이 없어도 괜찮습니다.
         </h3>
@@ -225,8 +225,8 @@ export default function glass() {
         </div>
       </div>
 
-      <section className="bg-black px-6 py-28 text-center text-white">
-        <h2 className="mb-6 text-4xl font-bold">
+      <section className="bg-black px-4 py-12 sm:px-6 md:py-28 text-center text-white">
+        <h2 className="mb-6 text-2xl sm:text-4xl font-bold">
           이미지글래스 제작이 필요하신가요?
         </h2>
 
