@@ -78,6 +78,8 @@ export default function portfolio() {
     "/images/portfolio66.jpg",
     "/images/portfolio67.jpg",
     "/images/portfolio68.jpg",
+    "/images/portfolio69.jpg",
+    "/images/portfolio70.jpg",
   ];
 
   const images = showmore ? [...mainimages, ...moreimages] : mainimages;
