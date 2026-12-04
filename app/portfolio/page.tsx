@@ -7,6 +7,7 @@ export default function portfolio() {
   const [showmore, setshowmore] = useState(false);
 
   const mainimages = [
+    "/images/portfolio55.jpg",
     "/images/portfolio1.jpg",
     "/images/portfolio2.jpg",
     "/images/portfolio3.jpg",
@@ -24,10 +25,10 @@ export default function portfolio() {
     "/images/portfolio15.jpg",
     "/images/portfolio16.jpg",
     "/images/portfolio17.jpg",
-    "/images/portfolio18.jpg",
   ];
 
   const moreimages = [
+    "/images/portfolio18.jpg",
     "/images/portfolio19.jpg",
     "/images/portfolio20.jpg",
     "/images/portfolio21.jpg",
@@ -58,6 +59,25 @@ export default function portfolio() {
     "/images/portfolio46.jpg",
     "/images/portfolio47.jpg",
     "/images/portfolio48.png",
+    "/images/portfolio49.jpg",
+    "/images/portfolio50.jpg",
+    "/images/portfolio51.jpg",
+    "/images/portfolio52.jpg",
+    "/images/portfolio53.jpg",
+    "/images/portfolio54.jpg",
+    "/images/portfolio56.jpg",
+    "/images/portfolio57.jpg",
+    "/images/portfolio58.jpg",
+    "/images/portfolio59.jpg",
+    "/images/portfolio60.jpg",
+    "/images/portfolio61.jpg",
+    "/images/portfolio62.jpg",
+    "/images/portfolio63.jpg",
+    "/images/portfolio64.jpg",
+    "/images/portfolio65.jpg",
+    "/images/portfolio66.jpg",
+    "/images/portfolio67.jpg",
+    "/images/portfolio68.jpg",
   ];
 
   const images = showmore ? [...mainimages, ...moreimages] : mainimages;
