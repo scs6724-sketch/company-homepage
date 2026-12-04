@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 type slide = {
@@ -88,6 +88,14 @@ export default function products() {
   ];
 
   const [slideindex, setslideindex] = useState([0, 0, 0, 0]);
+  const [videoErrors, setVideoErrors] = useState<Record<string, boolean>>({});
+  const [expandedProduct, setExpandedProduct] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (expandedProduct !== null) {
+      document.getElementById(`product-${expandedProduct + 1}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [expandedProduct]);
 
   function prev(productindex: number, total: number) {
     setslideindex((prev) =>
@@ -106,39 +114,61 @@ export default function products() {
   }
 
   return (
-    <main className="bg-white text-black">
-      <section className="px-6 py-32">
+    <main className="mobile-products bg-white text-black">
+      <section className="px-6 max-md:px-4 py-32 max-md:pt-20 max-md:pb-7">
         <div className="mx-auto max-w-7xl">
           <p className="mb-4 text-sm font-bold text-blue-500">PRODUCTS</p>
 
-          <h1 className="text-5xl font-black leading-tight md:text-6xl">
+          <h1 className="text-5xl max-md:text-[2rem] font-black leading-tight md:text-6xl">
             제품소개
           </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-500">
+          <p className="mt-6 max-md:mt-3 max-w-2xl text-lg max-md:text-base leading-8 max-md:leading-7 text-gray-500">
             케이라이트는 현장 목적과 설치 환경에 맞춰 고보라이트, 무빙젝터, DMX 제어 시스템, 투광등을 제안합니다.
           </p>
         </div>
       </section>
 
-      <section className="px-6 pb-28">
-        <div className="mx-auto max-w-7xl space-y-12">
+      <div className="product-index hidden max-md:grid" aria-label="제품 선택">
+        {products.map((item, index) => (
+          <button
+            key={item.title}
+            type="button"
+            aria-expanded={expandedProduct === index}
+            aria-controls={`product-${index + 1}`}
+            onClick={() => setExpandedProduct(previous => previous === index ? null : index)}
+          >
+            <img src={item.title === "무빙젝터" ? "/images/moving-preview.jpg" : item.title === "DMX" ? "/images/dmx-preview.jpg" : item.slides[0].src} alt="" />
+            <strong>{item.title}</strong>
+            <span>{["로고·문구를 빛으로 투사", "영상으로 만드는 움직이는 연출", "여러 조명의 연출을 함께 제어", "외벽과 야외 공간을 밝히는 조명"][index]}</span>
+          </button>
+        ))}
+      </div>
+      <section className="px-6 max-md:px-4 pb-28 max-md:pb-8">
+        <div className="mx-auto max-w-7xl space-y-12 max-md:space-y-5">
           {products.map((item, index) => {
             const currentslide = item.slides[slideindex[index]];
 
             return (
-              <article
+              <article id={`product-${index + 1}`}
                 key={item.title}
-                className="overflow-hidden rounded-[36px] border border-gray-100 bg-white shadow-xl"
+                className={`overflow-hidden rounded-[36px] border border-gray-100 bg-white shadow-xl ${expandedProduct === index ? "" : "max-md:hidden"}`}
               >
                 <div
                   className={`grid gap-0 lg:grid-cols-2 ${
                     index % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
                   }`}
                 >
-                  <div className="flex items-center justify-center bg-gray-100 p-6">
+                  <div className="flex max-md:flex-col items-center justify-center bg-gray-100 p-6 max-md:p-4">
+                    <div className="hidden max-md:flex items-center justify-between w-full">
+                      <h2 className="product-mobile-name">{item.title}</h2>
+                      <button type="button" onClick={() => setExpandedProduct(null)} className="min-h-11 px-2 font-semibold text-gray-700" aria-label={item.title + " 상세 접기"}>접기</button>
+                    </div>
                     <div className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-md">
                       {currentslide.type === "video" ? (
+                        <>
+                        <video className="hidden max-md:block w-full max-h-[60vh] object-contain bg-black" key={"mobile-" + currentslide.src} src={currentslide.src} poster={item.title === "DMX" ? "/images/dmx-preview.jpg" : "/images/moving-preview.jpg"} onError={() => setVideoErrors(previous => ({ ...previous, [currentslide.src]: true }))} controls autoPlay loop muted playsInline aria-label={item.title + " 영상"} />
+                        {videoErrors[currentslide.src] && <p className="hidden max-md:block bg-black p-3 text-sm text-white">이 브라우저에서 영상을 재생할 수 없습니다. <a className="underline" href={currentslide.src} target="_blank" rel="noreferrer">영상 파일 열기</a> 또는 다음 영상을 확인해 주세요.</p>}
                         <video
                           key={currentslide.src}
                           src={currentslide.src}
@@ -146,17 +176,18 @@ export default function products() {
                           loop
                           muted
                           playsInline
-                          className={`aspect-square w-full ${
+                          className={`max-md:hidden aspect-square w-full ${
                             item.title === "DMX"
                               ? "object-contain bg-black"
                               : "object-cover"
                           }`}
                         />
+                        </>
                       ) : (
                         <img
                           src={currentslide.src}
                           alt={item.title}
-                          className="aspect-square w-full object-cover transition duration-500"
+                          className="aspect-square w-full object-cover max-md:object-contain transition duration-500"
                         />
                       )}
 
@@ -189,8 +220,8 @@ export default function products() {
                     </div>
                   </div>
 
-                  <div className="p-8 md:p-12">
-                    <div className="mb-6 flex items-center gap-3">
+                  <div className="p-8 max-md:p-4 md:p-12">
+                    <div className="max-md:hidden mb-6 max-md:mb-3 flex items-center gap-3">
                       <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-bold text-blue-600">
                         0{index + 1}
                       </span>
@@ -199,21 +230,22 @@ export default function products() {
                       </span>
                     </div>
 
-                    <h2 className="text-4xl font-black">{item.title}</h2>
+                    <h2 className="max-md:hidden text-4xl max-md:text-[1.5rem] font-black">{item.title}</h2>
 
-                    <p className="mt-5 text-xl leading-8 text-gray-700">
+                    <p className="hidden max-md:block leading-7 text-gray-700">{["로고·문구·패턴을 렌즈에 각인하고 LED 광원으로 바닥과 벽면, 외부 공간에 투사하는 조명입니다.", "움직이는 영상·로고·패턴을 투사하고 DMX로 제어할 수 있는 실내외 무빙젝터입니다.", "여러 조명 장비를 통합 제어하고 시간·밝기·패턴을 구성하는 시스템입니다.", "건물 외벽·간판·조형물·야외 공간을 밝히는 고출력 조명입니다."][index]}</p>
+                    <p className="max-md:hidden mt-5 max-md:mt-3 text-xl leading-8 max-md:leading-7 text-gray-700">
                       {item.desc}
                     </p>
 
-                    <p className="mt-4 leading-8 text-gray-500">
+                    <p className="max-md:hidden mt-4 leading-8 max-md:leading-7 text-gray-500">
                       {item.detail}
                     </p>
 
-                    <div className="mt-8 overflow-hidden rounded-3xl border border-gray-100">
+                    <div className="mt-8 max-md:mt-4 overflow-hidden rounded-3xl border border-gray-100">
                       {item.specs.map(([key, value]) => (
                         <div
                           key={key}
-                          className="flex justify-between gap-6 border-b border-gray-100 px-5 py-4 last:border-b-0"
+                          className="product-spec flex justify-between gap-6 max-md:gap-3 border-b border-gray-100 px-5 py-4 max-md:py-3 last:border-b-0"
                         >
                           <span className="font-bold">{key}</span>
                           <span className="text-right text-gray-500">
@@ -225,7 +257,7 @@ export default function products() {
 
                     <Link
                       href="/contact"
-                      className="mt-8 inline-block rounded-full bg-black px-8 py-4 font-bold text-white transition hover:bg-zinc-800"
+                      className="mt-8 max-md:mt-4 inline-block rounded-full bg-black px-8 py-4 max-md:py-3 font-bold text-white transition hover:bg-zinc-800"
                     >
                       상담 문의하기
                     </Link>

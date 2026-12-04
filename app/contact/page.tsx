@@ -124,32 +124,37 @@ export default function contactpage() {
   const selectedinquiry = inquiries.find((item) => item.id === selectedid);
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-white via-blue-50 to-white px-6 py-32 text-black">
+    <main className="mobile-contact-page min-h-screen bg-gradient-to-b from-white via-blue-50 to-white px-6 max-md:px-4 py-32 max-md:pt-20 max-md:pb-7 text-black">
       <section className="mx-auto max-w-7xl">
-        <div className="mb-16 text-center">
+        <div className="mb-16 max-md:mb-5 text-center">
           <p className="mb-4 text-sm font-bold text-blue-500">
             K-LIGHT CONTACT
           </p>
 
-          <h1 className="text-5xl font-black tracking-tight md:text-6xl">
+          <h1 className="text-5xl max-md:text-[2rem] font-black tracking-tight md:text-6xl">
             제작 문의
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-500">
+          <p className="mx-auto mt-6 max-md:mt-3 max-w-2xl text-lg max-md:text-base leading-8 max-md:leading-7 text-gray-500">
             원하시는 이미지, 설치 장소, 사용 목적을 남겨주시면 확인 후 연락드리겠습니다.
           </p>
 
-          <p className="mt-6 inline-block rounded-full border border-blue-100 bg-white px-6 py-3 font-bold text-blue-600 shadow-sm">
+          <p className="max-md:hidden mt-6 max-md:mt-3 inline-block rounded-full border border-blue-100 bg-white px-6 max-md:px-4 py-3 font-bold text-blue-600 shadow-sm">
             전화상담: 010-5710-5493
           </p>
+          <nav className="mobile-contact-options" aria-label="상담 방법">
+            <a href="tel:01057105493"><span>전화상담</span><strong>010-5710-5493</strong></a>
+            <a href="mailto:k-lights@daum.net"><span>이메일</span><strong>k-lights@daum.net</strong></a>
+            <a href="https://pf.kakao.com/_Ajxlgxj" target="_blank" rel="noopener noreferrer"><span>카톡상담</span><strong>카카오톡 채널 ↗</strong></a>
+          </nav>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
-          <div className="rounded-[36px] border border-blue-100 bg-white p-6 shadow-xl md:p-8">
-            <div className="mb-8 flex items-end justify-between gap-4">
+        <div className="grid gap-8 max-md:gap-4 lg:grid-cols-[0.95fr_1.05fr]">
+          <div className="rounded-[36px] border border-blue-100 bg-white p-6 max-md:p-4 shadow-xl md:p-8">
+            <div className="mb-8 max-md:mb-4 flex items-end justify-between gap-4">
               <div>
                 <p className="text-sm font-bold text-blue-500">BOARD</p>
-                <h2 className="mt-2 text-3xl font-black">문의내역</h2>
+                <h2 className="mt-2 text-3xl max-md:text-[1.3rem] font-black">문의내역</h2>
               </div>
 
               <p className="rounded-full bg-blue-50 px-4 py-2 text-sm font-bold text-blue-600">
@@ -158,11 +163,11 @@ export default function contactpage() {
             </div>
 
             {inquiries.length === 0 ? (
-              <div className="rounded-3xl border border-gray-100 bg-gray-50 p-10 text-center text-gray-400">
+              <div className="rounded-3xl border border-gray-100 bg-gray-50 p-10 max-md:p-5 text-center text-gray-400">
                 아직 문의가 없습니다.
               </div>
             ) : (
-              <div className="max-h-[560px] space-y-4 overflow-y-auto pr-1">
+              <div className="max-h-[560px] space-y-4 max-md:space-y-3 overflow-y-auto pr-1">
                 {inquiries.map((item) => (
                   <button
                     key={item.id}
@@ -172,7 +177,7 @@ export default function contactpage() {
                       seteditingid(null);
                       setpasswordinput("");
                     }}
-                    className={`w-full rounded-3xl border p-5 text-left transition ${
+                    className={`w-full rounded-3xl border p-5 max-md:p-4 text-left transition ${
                       selectedid === item.id
                         ? "border-blue-500 bg-blue-50 text-black shadow-sm"
                         : "border-gray-100 bg-white text-black hover:border-blue-200 hover:bg-blue-50/40"
@@ -180,7 +185,7 @@ export default function contactpage() {
                   >
                     <p className="text-sm text-gray-400">비공개 문의</p>
 
-                    <p className="mt-2 text-lg font-bold">
+                    <p className="mt-2 text-lg max-md:text-base font-bold">
                       {item.product} - {item.company}
                     </p>
 
@@ -193,12 +198,12 @@ export default function contactpage() {
             )}
 
             {selectedinquiry && (
-              <div className="mt-8 border-t border-gray-100 pt-6">
+              <div className="mt-8 max-md:mt-4 border-t border-gray-100 pt-6">
                 {openedid === selectedinquiry.id ? (
                   editingid === selectedinquiry.id ? (
                     <form
                       onSubmit={(e) => handleedit(e, selectedinquiry.id)}
-                      className="rounded-3xl border border-blue-100 bg-blue-50 p-6"
+                      className="rounded-3xl border border-blue-100 bg-blue-50 p-6 max-md:p-4"
                     >
                       <p className="mb-4 font-bold">문의글 수정</p>
 
@@ -232,7 +237,7 @@ export default function contactpage() {
                         />
                       </div>
 
-                      <div className="mt-5 flex gap-3">
+                      <div className="mt-5 max-md:mt-3 flex gap-3">
                         <button className="rounded-2xl bg-black px-5 py-3 font-bold text-white">
                           수정 완료
                         </button>
@@ -247,7 +252,7 @@ export default function contactpage() {
                       </div>
                     </form>
                   ) : (
-                    <div className="rounded-3xl border border-blue-100 bg-blue-50 p-6 text-black">
+                    <div className="rounded-3xl border border-blue-100 bg-blue-50 p-6 max-md:p-4 text-black">
                       <div className="space-y-3">
                         <p>
                           <span className="font-bold">상호명:</span>{" "}
@@ -263,11 +268,11 @@ export default function contactpage() {
                         </p>
                       </div>
 
-                      <p className="mt-6 whitespace-pre-wrap leading-8 text-gray-600">
+                      <p className="mt-6 max-md:mt-3 whitespace-pre-wrap leading-8 max-md:leading-7 text-gray-600">
                         {selectedinquiry.message}
                       </p>
 
-                      <div className="mt-6 flex gap-3">
+                      <div className="mt-6 max-md:mt-3 flex gap-3">
                         <button
                           onClick={() => seteditingid(selectedinquiry.id)}
                           className="rounded-2xl bg-black px-5 py-3 font-bold text-white"
@@ -285,7 +290,7 @@ export default function contactpage() {
                     </div>
                   )
                 ) : (
-                  <div className="rounded-3xl border border-gray-100 bg-gray-50 p-6">
+                  <div className="rounded-3xl border border-gray-100 bg-gray-50 p-6 max-md:p-4">
                     <p className="mb-4 font-bold">비밀번호 확인</p>
 
                     <div className="flex gap-3">
@@ -293,7 +298,7 @@ export default function contactpage() {
                         value={passwordinput}
                         onChange={(e) => setpasswordinput(e.target.value)}
                         maxLength={4}
-                        className="min-w-0 flex-1 rounded-2xl border border-gray-200 bg-white px-4 py-4 text-black outline-none focus:border-blue-500"
+                        className="min-w-0 flex-1 rounded-2xl border border-gray-200 bg-white px-4 py-4 max-md:py-3 text-black outline-none focus:border-blue-500"
                         placeholder="4자리"
                       />
 
@@ -305,7 +310,7 @@ export default function contactpage() {
                             alert("비밀번호가 틀렸습니다.");
                           }
                         }}
-                        className="rounded-2xl bg-black px-6 py-4 font-bold text-white"
+                        className="rounded-2xl bg-black px-6 max-md:px-4 py-4 max-md:py-3 font-bold text-white"
                       >
                         확인
                       </button>
@@ -316,16 +321,16 @@ export default function contactpage() {
             )}
           </div>
 
-          <div className="rounded-[36px] bg-white p-6 text-black shadow-xl md:p-8">
-            <div className="mb-8">
+          <div className="rounded-[36px] bg-white p-6 max-md:p-4 text-black shadow-xl md:p-8">
+            <div className="mb-8 max-md:mb-4">
               <p className="text-sm font-bold text-blue-500">REQUEST</p>
-              <h2 className="mt-2 text-3xl font-black">문의 작성</h2>
+              <h2 className="mt-2 text-3xl max-md:text-[1.3rem] font-black">문의 작성</h2>
               <p className="mt-4 leading-7 text-gray-500">
                 정확한 견적을 위해 제품 종류, 설치 장소, 원하는 이미지 내용을 함께 남겨주세요.
               </p>
             </div>
 
-            <form onSubmit={handlesubmit} className="space-y-4">
+            <form onSubmit={handlesubmit} className="space-y-4 max-md:space-y-3">
               <input
                 name="company"
                 required
@@ -363,7 +368,7 @@ export default function contactpage() {
                 className="w-full rounded-2xl border border-gray-200 bg-gray-50 p-4 outline-none focus:border-blue-500 focus:bg-white"
               />
 
-              <button className="w-full rounded-2xl bg-black py-4 font-bold text-white transition hover:bg-zinc-800">
+              <button className="w-full rounded-2xl bg-black py-4 max-md:py-3 font-bold text-white transition hover:bg-zinc-800">
                 문의 접수하기
               </button>
             </form>

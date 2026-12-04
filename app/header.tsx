@@ -8,14 +8,14 @@ export default function header() {
 
   return (
     <header className="fixed left-0 top-0 z-50 w-full border-b bg-white/90 text-black backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 max-md:px-4 max-md:py-2">
         <Link href="/" className="flex items-center gap-3">
-          <img src="/logo.png" className="h-8 w-auto" />
-          <span className="text-2xl font-bold">케이라이트</span>
+          <img src="/logo.png" className="h-8 max-md:h-6 w-auto" />
+          <span className="text-2xl max-md:text-xl font-bold">케이라이트</span>
         </Link>
 
         <button
-          className="lg:hidden text-2xl"
+          className="lg:hidden text-2xl max-md:min-h-11 max-md:min-w-11"
           onClick={() => setopen(!open)}
         >
           ☰

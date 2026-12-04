@@ -1,10 +1,10 @@
 export default function footer() {
   return (
-    <footer className="bg-neutral-950 px-6 py-16 text-white">
+    <footer className="bg-neutral-950 px-6 py-16 max-md:px-4 max-md:pt-8 max-md:pb-24 text-white">
       <div className="mx-auto max-w-7xl">
 
         {/* 상단 */}
-        <div className="grid gap-12 md:grid-cols-3">
+        <div className="grid gap-12 max-md:gap-5 md:grid-cols-3">
 
           <div>
             <h2 className="text-2xl font-black">K-LIGHT</h2>
@@ -41,7 +41,7 @@ export default function footer() {
         </div>
 
         {/* 하단 */}
-        <div className="mt-12 border-t border-white/10 pt-6 text-xs text-zinc-500">
+        <div className="mt-12 max-md:mt-6 border-t border-white/10 pt-6 text-xs text-zinc-500">
           © 2026 K-LIGHT. All rights reserved.
         </div>
 
